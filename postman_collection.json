@@ -1,0 +1,529 @@
+{
+	"info": {
+		"_postman_id": "b3f6c8d0-1234-5678-9012-abcdef123456",
+		"name": "Gestion des Cours App",
+		"description": "API collection for the Gestion des Cours application, organized by user role.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "0 - Admin",
+			"item": [
+				{
+					"name": "Créer utilisateur (Instructeur - Alice)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Smith\",\n    \"prenom\": \"Alice\",\n    \"email\": \"alice@test.com\",\n    \"motDePasse\": \"password123\",\n    \"role\": \"INSTRUCTEUR\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Créer utilisateur (Étudiant - Bob)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"Doe\",\n    \"prenom\": \"Bob\",\n    \"email\": \"bob@test.com\",\n    \"motDePasse\": \"password123\",\n    \"role\": \"ETUDIANT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtenir tous les utilisateurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtenir instructeurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs/role/INSTRUCTEUR",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs",
+								"role",
+								"INSTRUCTEUR"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtenir étudiants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs/role/ETUDIANT",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs",
+								"role",
+								"ETUDIANT"
+							]
+						}
+					}
+				},
+				{
+					"name": "Modifier utilisateur (Bob)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"DoeUpdated\",\n    \"prenom\": \"Bob\",\n    \"email\": \"bob@test.com\",\n    \"motDePasse\": \"password123\",\n    \"role\": \"ETUDIANT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs",
+								"2"
+							]
+						}
+					}
+				},
+				{
+					"name": "Supprimer utilisateur (Exemple)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/utilisateurs/999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"utilisateurs",
+								"999"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "1 - Étudiant",
+			"item": [
+				{
+					"name": "Voir tous les cours",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/cours",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"cours"
+							]
+						}
+					}
+				},
+				{
+					"name": "Voir projets par cours",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/projets/cours/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"projets",
+								"cours",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Soumettre un projet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"etudiantId\": 2,\n    \"projetId\": 1,\n    \"fichierUrl\": \"http://github.com/bob/homework\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/soumissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"soumissions"
+							]
+						}
+					}
+				},
+				{
+					"name": "Voir mes soumissions (Bob)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/soumissions/etudiant/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"soumissions",
+								"etudiant",
+								"2"
+							]
+						}
+					}
+				},
+				{
+					"name": "Commenter un cours",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"texte\": \"Super cours !\",\n    \"auteurId\": 2,\n    \"coursId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commentaires/cours",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commentaires",
+								"cours"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2 - Instructeur",
+			"item": [
+				{
+					"name": "Voir mes cours (Alice)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/cours/instructeur/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"cours",
+								"instructeur",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Créer un cours",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titre\": \"Java Basics\",\n    \"description\": \"Introduction to Java Programming\",\n    \"code\": \"JAVA101\",\n    \"instructeurId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/cours",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"cours"
+							]
+						}
+					}
+				},
+				{
+					"name": "Créer un projet",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titre\": \"Hello World Project\",\n    \"description\": \"Write a Hello World app\",\n    \"dateLimite\": \"2024-12-31T23:59:59\",\n    \"coursId\": 1,\n    \"instructeurId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/projets",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"projets"
+							]
+						}
+					}
+				},
+				{
+					"name": "Voir mes projets (Alice)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/projets/instructeur/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"projets",
+								"instructeur",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Voir soumissions d’un projet",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/soumissions/projet/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"soumissions",
+								"projet",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Noter une soumission",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"note\": 18.5,\n    \"commentaires\": \"Excellent work!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/soumissions/1/noter",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"soumissions",
+								"1",
+								"noter"
+							]
+						}
+					}
+				},
+				{
+					"name": "Commenter une soumission",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"texte\": \"Bien joué.\",\n    \"auteurId\": 1,\n    \"soumissionId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/commentaires/soumission",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commentaires",
+								"soumission"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "9 - Technique",
+			"item": [
+				{
+					"name": "Tous les Cours (CRUD)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/cours",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"cours"
+							]
+						}
+					}
+				},
+				{
+					"name": "Tous les Projets (CRUD)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/projets",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"projets"
+							]
+						}
+					}
+				},
+				{
+					"name": "Toutes les Soumissions (CRUD)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/soumissions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"soumissions"
+							]
+						}
+					}
+				},
+				{
+					"name": "Tous les Commentaires",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/commentaires",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"commentaires"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8084/gestion-cours",
+			"type": "string"
+		}
+	]
+}
